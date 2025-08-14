@@ -53,9 +53,9 @@ const HeroSection = () => {
         </div>
 
         <p className=" mt-10 text-gray-500 text-xl">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
-          ea adipisci eum sit perferendis dolores eos iure corrupti placeat
-          voluptatem!
+          Empowering future medical professionals with transparent evaluations,
+          unbiased reviews, and reliable rankings — helping you make informed
+          decisions on your journey toward earning your Dr. med. title.
         </p>
       </div>
     </section>

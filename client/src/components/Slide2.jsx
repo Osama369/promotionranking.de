@@ -16,8 +16,8 @@ export default function SlideTwo() {
   );
   // New fields for status and timeframe
   const [status, setStatus] = useState(SlideData?.status || "inprocess");
-  const [startDate, setStartDate] = useState(SlideData?.startDate || "");
-  const [endDate, setEndDate] = useState(SlideData?.endDate || "");
+  const [startDate, setStartDate] = useState(SlideData?.timeframe?.startDate || "");
+  const [endDate, setEndDate] = useState(SlideData?.timeframe?.endDate || "");
   const [MethodOtherSpecify, setMethodOtherSpecify] = useState(
     SlideData?.MethodOtherSpecify || ""
   );

@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import ContactAuthorForm from "../components/ContactAuthorForm";
 
 export default function EvaluationPage() {
   const location = useLocation();
@@ -88,14 +89,14 @@ export default function EvaluationPage() {
               label: "Research method",
               value:
                 raw.slide2?.researchMethodology === "other"
-                  ? raw.slide2?.MethodOtherSpecify
+                  ? `other${raw.slide2?.MethodOtherSpecify ? ` (${raw.slide2.MethodOtherSpecify})` : ""}`
                   : raw.slide2?.researchMethodology,
             },
             {
               label: "Form",
               value:
                 raw.slide2?.dissertationFormat === "other"
-                  ? raw.slide2?.formOtherSpecify
+                  ? `other${raw.slide2?.formOtherSpecify ? ` (${raw.slide2.formOtherSpecify})` : ""}`
                   : raw.slide2?.dissertationFormat,
             },
             {
@@ -150,15 +151,11 @@ export default function EvaluationPage() {
         </div>
 
         {/* User info if anonymousContact checked */}
-        {raw.slide4?.anonymousContact && (
-          <Section
-            title="User Information"
-            data={[
-              { label: "Name", value: raw.slide4?.name || "-" },
-              { label: "Email", value: raw.slide4?.email || "-" },
-            ]}
-          />
-        )}
+        {raw.slide4?.anonymousContact && raw.slide4?.email && (
+  <div className="mt-10">
+    <ContactAuthorForm authorEmail={raw.slide4.email} />
+  </div>
+)}
       </div>
     </div>
   );
